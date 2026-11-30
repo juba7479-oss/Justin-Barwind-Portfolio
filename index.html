@@ -159,16 +159,14 @@
       border-radius: 6px;
       background: var(--surface);
     }
-    .project-art {
-      display: grid;
-      min-height: 220px;
-      place-items: center;
-      padding: 1.5rem;
-      background: #e7e9df;
-      color: var(--accent);
-      text-align: center;
-      font-size: .9rem;
+    .project-art img {
+      width: 100%;
+      height: 300px;
+      object-fit: contain;
+      object-position: center;
+      display: block;
     }
+    .project.featured .project-art img { height: 380px; }
     .project-art span { max-width: 260px; }
     .project-content { padding: 1.3rem; }
     .project-content h3 { margin-bottom: .4rem; font-size: 1.25rem; }
