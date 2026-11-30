@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Justin Barwind, an aerospace engineering sophomore at CU Boulder focused on propulsion.">
+  <title>Justin Barwind — Design Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20231f;
+      --muted: #656b63;
+      --paper: #f7f6f1;
+      --surface: #fffefa;
+      --accent: #315b43;
+      --line: #dedfd6;
+      --max-width: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid #d38b37; outline-offset: 4px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 1rem;
+      padding: .6rem 1rem;
+      background: var(--surface);
+      z-index: 2;
+    }
+    .skip-link:focus { left: 1rem; }
+
+    .wrap { width: min(var(--max-width), calc(100% - 2.5rem)); margin-inline: auto; }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-weight: 750;
+      text-decoration: none;
+      letter-spacing: -.03em;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .hero { padding: clamp(4rem, 9vw, 8rem) 0 5rem; }
+
+    .eyebrow {
+      margin: 0 0 .7rem;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 850px;
+      margin-bottom: 1rem;
+      font-size: clamp(2.7rem, 7vw, 5.7rem);
+      line-height: .99;
+      letter-spacing: -.065em;
+    }
+
+    .hero-intro {
+      max-width: 620px;
+      margin-bottom: 1.7rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .button {
+      display: inline-block;
+      padding: .75rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      background: var(--accent);
+      color: white;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button:hover { background: #244631; }
+
+    section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.7rem;
+    }
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, .7fr);
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-grid p { max-width: 680px; color: var(--muted); }
+
+    .note {
+      padding: 1.25rem;
+      border-left: 3px solid var(--accent);
+      background: #eeeee7;
+    }
+    .note strong { display: block; margin-bottom: .35rem; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+    .project {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .project-art {
+      display: grid;
+      min-height: 220px;
+      place-items: center;
+      padding: 1.5rem;
+      background: #e7e9df;
+      color: var(--accent);
+      text-align: center;
+      font-size: .9rem;
+    }
+    .project-art span { max-width: 260px; }
+    .project-content { padding: 1.3rem; }
+    .project-content h3 { margin-bottom: .4rem; font-size: 1.25rem; }
+    .project-content p { margin-bottom: .75rem; color: var(--muted); }
+    .meta { color: var(--muted); font-size: .85rem; }
+
+    .project.featured { grid-column: 1 / -1; }
+    .project.featured .project-art { min-height: 300px; }
+
+    .resume-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .resume-box p { max-width: 620px; margin: .4rem 0 0; color: var(--muted); }
+
+    .future {
+      padding: 1.3rem;
+      border: 1px dashed #aeb3a7;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+
+    @media (max-width: 680px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 1rem 0; }
+      nav ul { gap: .25rem .85rem; }
+      .about-grid, .project-grid { grid-template-columns: 1fr; }
+      .project.featured { grid-column: auto; }
+      section { padding: 3.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">Justin Barwind</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#resume">Résumé</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="hero" id="top">
+        <p class="eyebrow">Design portfolio · CU Sophomore</p>
+        <h1>Propulsion and aviation, designed, built, and tested.</h1>
+        <p class="hero-intro">
+          I’m Justin Barwind, an Aerospace Engineering Sciences student interested in
+          propulsion and aviation. This portfolio documents what I’m learning and making.
+        </p>
+        <a class="button" href="#work">Explore selected work</a>
+      </div>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="eyebrow">A little about me</p>
+          <h2 id="about-title">About Me</h2>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>
+              I’m a sophomore at the University of Colorado Boulder studying
+              Aerospace Engineering Sciences. I’m drawn to propulsion and aviation,
+              and I enjoy turning research, CAD, and hands-on testing into
+              working hardware.
+            </p>
+            <p>
+              My approach is disciplined, curious, and determined. I design in
+              SolidWorks, and outside of class I play for CU Men’s Club Volleyball,
+              where I enjoy being part of a team.
+            </p>
+          </div>
+          <aside class="note">
+            <strong>Currently exploring</strong>
+            Propulsion and aviation, through hands-on test stands, sensors, and data analysis.
+          </aside>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2 id="work-title">Projects</h2>
+          </div>
+          <span class="meta">Hardware, data, and design</span>
+        </div>
+
+        <div class="project-grid">
+          <article class="project featured">
+            <div class="project-art" role="img" aria-label="Placeholder for PawPass project image">
+              <span>PawPass image coming soon</span>
+            </div>
+            <div class="project-content">
+              <p class="eyebrow">Course project · GEEN 1400 · Fall 2026</p>
+              <h3>PawPass</h3>
+              <p>
+                Letting a dog out means constantly getting up to open the door.
+                PawPass is an automatic dog door: a BLE beacon on the dog’s collar,
+                an ESP-32, and a linear actuator open the door when the dog waits
+                near it for a set period of time.
+              </p>
+              <p class="meta">
+                <strong>My role:</strong> Hardware and door construction (team of 5) ·
+                <strong>Methods:</strong> CAD, competitor research, prototyping, Arduino
+              </p>
+              <p>
+                <strong>Process &amp; outcome:</strong>
+                I researched similar products, then designed CAD housing for the
+                hardware. I prototyped to confirm the BLE beacon detected the dog
+                reliably and the door was mounted correctly. The final project
+                worked, and I learned how to collaborate with a team to hit deadlines
+                and deliver a functioning product.
+                <a href="https://docs.google.com/document/d/1IFYBL0yBkXV6HXQ7TyKav_xjrrC7IyCesUhtWLlplu4/edit?tab=t.0" target="_blank" rel="noopener">Read the case study</a>.
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-art" role="img" aria-label="Placeholder for inertial analysis project image">
+              <span>Inertial analysis image coming soon</span>
+            </div>
+            <div class="project-content">
+              <p class="eyebrow">Independent project · Fall 2026</p>
+              <h3>Inertial Analysis for Athletes</h3>
+              <p>
+                Athletes often can’t tell exactly how quickly they change direction.
+                I built an inertial analysis device using an ESP-32 and an MPU6050
+                that measures acceleration and angular velocity in x, y, and z. In
+                MATLAB I cleaned the data to exclude outliers, fit polynomials for
+                easy visualization, and computed average, minimum, and maximum values
+                across walking and running trials. Next, I want to improve
+                calibration so I can include jumping.
+              </p>
+              <p class="meta">MATLAB · SolidWorks custom enclosure · Arduino · prototyping and self-testing</p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-art" role="img" aria-label="Placeholder for rocket motor test stand image">
+              <span>Test stand image coming soon</span>
+            </div>
+            <div class="project-content">
+              <p class="eyebrow">Personal project · Summer 2026</p>
+              <h3>Rocket Motor Thrust Analysis</h3>
+              <p>
+                To make propulsion analysis more accessible to high schoolers, I built
+                a test stand that measures thrust, impulse, and burn duration. I tested
+                multiple Estes D-15 motors, and my results landed very close to
+                published values with a small margin of error. The project taught me
+                data acquisition and how to turn raw .csv numbers into real
+                measurements.
+              </p>
+              <p class="meta">Arduino · circuitry · data analysis with Desmos and calculus</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="resume" aria-labelledby="resume-title">
+        <div class="section-heading">
+          <p class="eyebrow">Experience &amp; skills</p>
+          <h2 id="resume-title">Résumé</h2>
+        </div>
+        <div class="resume-box">
+          <div>
+            <strong>View or download my résumé</strong>
+            <p>
+              My résumé includes my education, experience, skills, and ways to
+              get in touch.
+            </p>
+          </div>
+          <a class="button" href="resume.pdf" target="_blank" rel="noopener">
+            Open résumé (PDF)
+          </a>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <p class="eyebrow">Say hello</p>
+          <h2 id="contact-title">Contact</h2>
+        </div>
+        <p>
+          I’d be glad to talk about my work or opportunities.
+          <a href="mailto:justin.barwind@colorado.edu">justin.barwind@colorado.edu</a>
+          · <a href="https://www.linkedin.com/in/justin-barwind-b7777239b/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Justin Barwind</span>
+      <span>Portfolio updated Fall 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
